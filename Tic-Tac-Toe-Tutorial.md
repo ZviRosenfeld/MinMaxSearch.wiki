@@ -171,7 +171,7 @@ We'll create a state in which Player.Max can win next move and make sure that th
 ### The complete code
 
 ```CSharp
-        class TicTacToeState : IDeterministicState
+    class TicTacToeState : IDeterministicState
     {
         public Player[,] Board { get; }
 
