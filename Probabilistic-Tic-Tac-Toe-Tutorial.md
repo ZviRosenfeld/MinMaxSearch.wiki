@@ -167,7 +167,13 @@ With that, implement ProbabilisticTicTacToeState should be quite easy.
         public IEnumerable<Tuple<double, List<IState>>> GetNeighbors() =>
             Board.Board.GetNeighbors(Turn);
         
-        public override bool Equals(object obj) => Board.Equals(obj);
+        public override bool Equals(object obj)
+        {
+            if (!(obj is ProbabilisticTicTacToeState probabilisticState))
+                return false;
+
+            return Board.Equals(probabilisticState.Board);
+        }
 
         public override int GetHashCode() => Board.GetHashCode();
     }
@@ -199,10 +205,18 @@ Let's see how we can implement a IDeterministicState for our game.
 
         public Player Turn => Board.Turn;
 
-                public IEnumerable<IState> GetNeighbors() =>
+        public IEnumerable<IState> GetNeighbors() =>
             Board.Board.GetNeighbors(Turn, diceRoll);
 
-        public override bool Equals(object obj) => Board.Equals(obj);
+        public override bool Equals(object obj)
+        {
+            if (!(obj is DeterministicTicTacToeState deterministicState))
+                return false;
+            if (diceRole != deterministicState.diceRole)
+                return false;
+
+            return Board.Equals(deterministicState.Board);
+        }
 
         public override int GetHashCode() => Board.GetHashCode();
     }
