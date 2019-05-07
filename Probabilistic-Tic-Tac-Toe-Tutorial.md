@@ -199,8 +199,12 @@ Let's see how we can implement a IDeterministicState for our game.
 
         public Player Turn => Board.Turn;
 
-        public IEnumerable<IState> GetNeighbors() =>
-            Board.Board.GetNeighbors(diceRoll);
+                public IEnumerable<IState> GetNeighbors() =>
+            Board.Board.GetNeighbors(Turn, diceRoll);
+
+        public override bool Equals(object obj) => Board.Equals(obj);
+
+        public override int GetHashCode() => Board.GetHashCode();
     }
 ```
 
