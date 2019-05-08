@@ -25,6 +25,8 @@ RememberDeadEndStates can receive 3 values:
 
 In my bench-marking tests, RememberDeadEndStates managed to search time to up to a third of the original time.
 
+*Please note that RememberDeadEndStates will only work if the state overrides object's Equals and GetHashCode methods in a meaningful way.*
+
 ## Removing Old States
 
 Remembering old states can take up a lot of memory. To solve this, SearchEngine exposes 2 methods that remove old states.
