@@ -151,7 +151,7 @@ Let's implement these methods:
         }
 ```
 
-### Let's rung a test
+### Let's run a test
 
 Finally, let's run a simple test to make sure our code works fine.
 
