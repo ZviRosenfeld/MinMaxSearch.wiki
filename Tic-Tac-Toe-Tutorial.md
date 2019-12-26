@@ -30,9 +30,9 @@ class TicTacToeState : IDeterministicState
 ```
 ### Implementing the Evaluate method
 
-I'm going to use a simple evaluation schema: If X won, the evaluation will be 1, if O won the evaluation will be -1, and if no one won the evaluation will be 0. For most real games you'll probably want more complex evaluation schema that take the board's state into account, but for this example our simple evaluation method should do.
+I'm going to use a simple evaluation schema: If X won, the evaluation will be 1, if O won the evaluation will be -1, and if no one won the evaluation will be 0. For most real games you'll probably want a more complex evaluation schema that take the board's state into account, but for this example our simple evaluation method should do.
 
-We'll create a new class BoardWinEvaluator. (I'm using extinction methods here. If you're not familiar with extension methods you might want to look them up.)
+We'll create a new class BoardWinEvaluator. (I'm using extension methods here. If you're not familiar with extension methods you might want to look them up.)
 ```CSharp
     static class BoardWinEvaluator
     {
