@@ -17,7 +17,7 @@ We'll also add the Turn property to indicate who's turn it is. Let's initialize 
 ```CSharp
 class TicTacToeState : IDeterministicState
 {
-       public Player[,] Board { get; }
+        public Player[,] Board { get; }
 
         public TicTacToeState(Player[,] board, Player turn)
         {
@@ -100,8 +100,8 @@ When implementing GetNeighbors, it's impotent to make sure that win states don't
             return neighbors;
         }
 		
-		private Player GetReversePlayer(Player player) =>
-            player == Player.Max ? Player.Min : Player.Max;
+	private Player GetReversePlayer(Player player) =>
+                player == Player.Max ? Player.Min : Player.Max;
 ```
 
 ### Implementing Equals and GetHashCode
@@ -151,9 +151,9 @@ Let's implement these methods:
         }
 ```
 
-### Let's run a test
+### Running a search
 
-Finally, let's run a simple test to make sure our code works fine.
+Finally, let's run a simple search to make sure our code works fine.
 
 We'll create a state in which Player.Max can win next move and make sure that the Player.Min blocks Max's win.
 ```CSharp
